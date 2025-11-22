@@ -165,6 +165,12 @@ const education = {
             answer: "",
         },
         {
+            displayQuestion: "Type Of Board",
+            id:nanoid(),
+            type:"text",
+            answer:""
+        },
+        {
             displayQuestion: "Start Date",
             id: nanoid(),
             type: "date",
@@ -192,6 +198,12 @@ const education = {
             answer: "",
         },
         {
+            displayQuestion: "Type Of Stream",
+            id:nanoid(),
+            type:"text",
+            answer:""
+        },
+        {
             displayQuestion: "Start Date",
             id: nanoid(),
             type: "date",
@@ -207,13 +219,13 @@ const education = {
 
     Degree: [
         {
-            displayQuestion: "College Name",
+            displayQuestion: "Degree CGPA/Percentage",
             id: nanoid(),
             type: "text",
             answer: "",
         },
         {
-            displayQuestion: "Degree CGPA/Percentage",
+            displayQuestion: "College Name",
             id: nanoid(),
             type: "text",
             answer: "",
