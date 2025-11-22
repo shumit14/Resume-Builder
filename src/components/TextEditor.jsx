@@ -6,6 +6,7 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
   const editorRef = useRef(null);
   const [isAILoading, setIsAILoading] = useState(false);
   const [error, setError] = useState("");
+  const [isEditorReady, setIsEditorReady] = useState(false);
 
   const validateEditorContent = (content) => {
     setError("");
@@ -31,12 +32,9 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
   };
 
   const handleEditorChange = (content) => {
-    // console.log(content,"CONTANT FROM TEXT EDITOR")
     validateEditorContent(content);
     inputChange(content, item, subsectionKey);
   };
-
-
 
   const handleAIGenerate = async () => {
     setIsAILoading(true);
@@ -63,7 +61,7 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
   };
 
   return (
-    <div className="relative w-full col-span-2 ">
+    <div className="relative w-full col-span-2">
       {item.aiEnabled && (
         <div className="flex justify-end mb-2">
           <button
@@ -77,23 +75,35 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
         </div>
       )}
 
-      <Editor
-        apiKey="j8bl7dzuvvkrs2og2grjdqqjy1mx9rmujnys1y6fwej0q21m"
-        onInit={(evt, editor) => (editorRef.current = editor)}
-        value={item.answer || ""}
-        onEditorChange={handleEditorChange}
-        init={{
-          width: "100%",
-          height: 300,
-          menubar: false,
-          statusbar: false,
-          plugins:
-            "lists advlist autolink link image preview anchor searchreplace code fullscreen table wordcount",
-          toolbar: isBulletPoint
-            ? "undo redo | formatselect | bold underline | bullist "
-            : "undo redo | formatselect | bold underline",
-        }}
-      />
+      {/* --- Skeleton Overlay --- */}
+      {!isEditorReady && (
+        <div className="absolute inset-0 h-[300px] w-full rounded-lg bg-gray-200 animate-pulse z-10"></div>
+      )}
+
+      {/* --- Editor Wrapper (fade in after load) --- */}
+      <div className={isEditorReady ? "opacity-100" : "opacity-0"}>
+        <Editor
+          key={isBulletPoint}
+          apiKey="j8bl7dzuvvkrs2og2grjdqqjy1mx9rmujnys1y6fwej0q21m"
+          onInit={(evt, editor) => {
+            editorRef.current = editor;
+            setIsEditorReady(true);
+          }}
+          value={item.answer || ""}
+          onEditorChange={handleEditorChange}
+          init={{
+            width: "100%",
+            height: 300,
+            menubar: false,
+            statusbar: false,
+            plugins:
+              "lists advlist autolink link image preview anchor searchreplace code fullscreen table wordcount",
+            toolbar: isBulletPoint
+              ? "undo redo | formatselect | bold underline | bullist "
+              : "undo redo | formatselect | bold underline",
+          }}
+        />
+      </div>
 
       {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
       {item.maxLength && (

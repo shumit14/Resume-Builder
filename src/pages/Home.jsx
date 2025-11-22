@@ -39,6 +39,7 @@ function Home() {
   // Remove data from local storage and store
   useEffect(() => {
     localStorage.removeItem("userData")
+    localStorage.removeItem("submittedFormCount")
     dispatch(clearStoreData())
   }, [])
 

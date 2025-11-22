@@ -5,9 +5,9 @@ import { FORM_SECTIONS } from '../constant';
 import { updateStoreData } from '../features/formDataSlice';
 
 function PreviewWraper() {
-    const data = useSelector((state)=>state.formdata)
-    const [userData,setUserData] = useState(data)
-    console.log(data,'data from store in wrapper')
+    const data = useSelector((state) => state.formdata)
+    const [userData, setUserData] = useState(data)
+    console.log(data, 'data from store in wrapper')
 
     const dispatch = useDispatch()
 
@@ -202,6 +202,12 @@ function PreviewWraper() {
             const degreeType = getAns(data, "Degree Type");
             const branch = getAns(data, "Branch");
 
+            // School fields
+            const board = getAns(data, "Type Of Board");
+
+            // Higher school fields
+            const stream = getAns(data, "Type Of Stream");
+
             const start = getAns(data, "Start Date");
             const end = getAns(data, "End Date");
 
@@ -221,11 +227,26 @@ function PreviewWraper() {
                         </p>
 
                         <p style={{ margin: "2px 0 0 0", fontSize: "12px" }}>
-                            {degreeType}
-                            {branch ? ` — ${branch}` : ""}
-                            {" — "}
-                            <span style={{ fontWeight: "bold" }}>{cgpa}</span>
+                            {/* DEGREE FIELDS */}
+                            {degreeType && degreeType}
+                            {branch && ` — ${branch}`}
+
+                            {/* HIGHER SCHOOL STREAM */}
+                            {!degreeType && !branch && stream && stream}
+
+                            {/* SCHOOL BOARD */}
+                            {!degreeType && !branch && !stream && board && board}
+
+                            {/* CGPA */}
+                            {cgpa && (
+                                <>
+                                    {degreeType || branch || stream || board ? " — " : ""}
+
+                                    <span style={{ fontWeight: "bold" }}>{cgpa}</span>
+                                </>
+                            )}
                         </p>
+
                     </div>
 
                     {/* RIGHT SIDE */}
@@ -489,19 +510,19 @@ function PreviewWraper() {
 
 
 
-    useEffect(()=>{
-        if(localStorage.getItem("userData") && !userData){
+    useEffect(() => {
+        if (localStorage.getItem("userData") && !userData) {
             const localStorageData = JSON.parse(localStorage.getItem("userData"))
             setUserData(localStorageData)
             dispatch(updateStoreData(localStorageData))
         }
-    },[])
-    console.log(userData,'user data in wrapper')
+    }, [])
+    console.log(userData, 'user data in wrapper')
 
     return (
         <div>
             {userData && <PreviewResume userData={userData} hasSection={hasSection} sectionRenderMap={sectionRenderMap} getAns={getAns} sectionsOrder={sectionsOrder} />}
-            
+
         </div>
     )
 }

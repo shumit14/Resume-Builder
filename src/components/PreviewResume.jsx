@@ -31,7 +31,10 @@ function PreviewResume({
     },
   };
   const intro = userData?.intro || [];
-  const fullName = `${intro[0]?.answer || ""} ${intro[1]?.answer || ""}`;
+  const userName = `${intro[0]?.answer || ""} ${intro[1]?.answer || ""}`
+  const fullName = userName.split(" ").map((word)=>word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+
+
 
   console.log(userData,'resume data ')
 

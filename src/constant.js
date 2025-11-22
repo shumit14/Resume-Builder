@@ -556,33 +556,56 @@ const customStyles = {
 function isRequiredFieldsFilled(section) {
     if (!section) return false;
 
-    //IF THE SECTION IS A ARRAY
-    if (Array.isArray(section)) {
-        const check = section.every((item) => {
-            if (item?.canSkip) return true;
-            if (item?.isLastFrom) return true;
+    // --------------------------------------------------------------
+    // CLEAN FUNCTION (BEGINNER FRIENDLY)
+    // --------------------------------------------------------------
+    // Some answers (especially from text editor) may
+    // contain HTML tags such as <p></p> or &nbsp; even when empty.
+    // This clean() function removes:
+    //  1) all HTML tags using a simple regex
+    //  2) &nbsp; (HTML space)
+    // Then trims whitespace to check if the field is truly filled.
+    // --------------------------------------------------------------
+    const clean = (val = "") => {
+        return val
+            .replace(/<[^>]*>/g, "")   // remove HTML tags like <p>, <br>, <b>...
+            .replace(/&nbsp;/g, "")    // remove HTML non-breaking spaces
+            .trim();                   // remove normal leading/trailing spaces
+    };
 
-            return Boolean(item?.answer?.trim())
-        })
-        return check
+    // --------------------------------------------------------------
+    // Function to check if a single item is valid
+    // --------------------------------------------------------------
+    const checkItem = (item) => {
+        if (item?.canSkip) return true;     // Optional field → skip validation
+        if (item?.isLastFrom) return true;  // Last-form marker → skip validation
+
+        return Boolean(clean(item?.answer)); // Check filled after cleaning HTML
+    };
+
+    // --------------------------------------------------------------
+    // IF THE SECTION IS AN ARRAY
+    // --------------------------------------------------------------
+    if (Array.isArray(section)) {
+        const check = section.every((item) => checkItem(item));
+        return check;
     }
 
-    //IF THE SECTON IS A OBJECT
+    // --------------------------------------------------------------
+    // IF THE SECTION IS AN OBJECT (nested sections)
+    // --------------------------------------------------------------
     if (typeof section === "object") {
         const check = Object.values(section).every((subArray) => {
-
-            //HERE SUBARRAYS ARE IN ARRAY FORMAT ACCORDING TO DS IN constant.js
-            const subArrCheck = subArray.every((item) => {
-                if (item?.canSkip) return true;
-                if (item?.isLastFrom) return true;
-                return Boolean(item?.answer?.trim())
-            })
-            return subArrCheck
-        })
-        return check
+            // HERE SUBARRAYS ARE IN ARRAY FORMAT ACCORDING TO DS IN constant.js
+            const subArrCheck = subArray.every((item) => checkItem(item));
+            return subArrCheck;
+        });
+        return check;
     }
+
     return false;
 }
+
 
 
 export { SECTION_TITLES, LABEL_FORMATTERS, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled }
