@@ -81,7 +81,7 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
 
       {/* --- Skeleton Overlay --- */}
       {!isEditorReady && (
-        <div className="absolute inset-0 h-[300px] w-full rounded-lg bg-gray-200 animate-pulse z-10"></div>
+        <div className="absolute inset-0 h-[100px] w-full rounded-lg bg-gray-200 animate-pulse z-10"></div>
       )}
 
       {/* --- Editor Wrapper (fade in after load) --- */}
