@@ -242,7 +242,7 @@ function PreviewWraper() {
                                 <>
                                     {degreeType || branch || stream || board ? " — " : ""}
 
-                                    <span style={{ fontWeight: "bold" }}>{cgpa}</span>
+                                    <span style={{ fontWeight: "bold" }}>{cgpa} CGPA</span>
                                 </>
                             )}
                         </p>
@@ -493,7 +493,10 @@ function PreviewWraper() {
                         </div>
 
                         {cert.desc && (
-                            <p style={{ marginTop: "2px", fontSize: "14px" }}>{cert.desc}</p>
+                            <p
+                                style={{ marginTop: "2px", fontSize: "14px" }}
+                                dangerouslySetInnerHTML={{ __html: cert.desc }}
+                            />
                         )}
                     </div>
                 ))}
