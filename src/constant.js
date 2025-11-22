@@ -107,48 +107,52 @@ const objective = [
         isEditorEnabled: true,
         aiEnabled: true,
     },
-]
+];
 
+// using isMultiselect
 const skills = {
-    languages: [
-        {
-            displayQuestion: "Languages",
-            id: nanoid(),
-            type: "text",
-            answer: "",
-            isFilled: false,
-        },
-    ],
-    frameworks: [
-        {
-            displayQuestion: "Frameworks",
-            id: nanoid(),
-            type: "text",
-            answer: "",
-            isFilled: false,
-        },
-    ],
-    database: [
-        {
-            displayQuestion: "Databases ",
-            id: nanoid(),
-            type: "text",
-            answer: "",
-            isFilled: false,
-            canSkip: true
-        },
-    ],
-    others: [
-        {
-            displayQuestion: "Other tools ",
-            id: nanoid(),
-            type: "text",
-            answer: "",
-            isFilled: false,
-            canSkip: true
-        },
-    ],
-}
+  languages: [
+    {
+      displayQuestion: "Languages",
+      id: "languages",
+      type: "text",
+      answer: "",
+      isMultiSelect: true,
+    },
+  ],
+
+  frameworks: [
+    {
+      displayQuestion: "Frameworks",
+      id: "frameworks",
+      type: "text",
+      answer: "",
+      isMultiSelect: true,
+    },
+  ],
+
+  database: [
+    {
+      displayQuestion: "Databases",
+      id: "database",
+      type: "text",
+      answer: "",
+      isMultiSelect: true,
+      canSkip: true,
+    },
+  ],
+
+  others: [
+    {
+      displayQuestion: "Other tools",
+      id: "others",
+      type: "text",
+      answer: "",
+      isMultiSelect: true,
+      canSkip: true,
+    },
+  ],
+};
 
 const education = {
     school: [
@@ -280,11 +284,9 @@ const certifications = [
         answer: "",
         isEditorEnabled: true,
         aiEnabled: true,
+        isLastForm: true,
 
     },
-    {
-        isLastFrom: true
-    }
 ]
 
 const intership = [
@@ -371,17 +373,34 @@ const SECTION_TITLES = {
     [FORM_SECTIONS.INTERNSHIP]: "Internship",
 };
 
-// Label formatters
-const LABEL_FORMATTERS = {
-    [FORM_SECTIONS.PROJECT]: (key) => key.replace("project", "Project "),
-    [FORM_SECTIONS.EXPERIENCE]: (key) => key.replace("experience_", "Experience "),
-    [FORM_SECTIONS.SKILLS]: (key) =>
-        ({ languages: "Languages", frameworks: "Frameworks", database: "Databases", others: "Other Tools" }[key] || key),
-    [FORM_SECTIONS.EDUCATION]: (key) =>
-        ({ school: "10th Standard", higherSchool: "12th / Intermediate", Degree: "Degree / Graduation" }[key] || key),
-    [FORM_SECTIONS.INTERNSHIP]: (key) =>
-        ({ company: "Company", role: "Role", duration: "Duration", description: "Description" }[key] || key),
-};
+// Label formatters  --
+function getLabel(section, key) {
+  if (section === "PROJECT") {
+    return "Project";
+  } else if (section === "EXPERIENCE") {
+    return "Experience";
+  } else if (section === "SKILLS") {
+    if (key === "languages") return "Languages";
+    if (key === "frameworks") return "Frameworks";
+    if (key === "database") return "Databases";
+    if (key === "others") return "Other Tools";
+    return key; // fallback
+  } else if (section === "EDUCATION") {
+    if (key === "school") return "10th Standard";
+    if (key === "higherSchool") return "12th / Intermediate";
+    if (key === "Degree") return "Degree / Graduation";
+    return key;
+  } else if (section === "INTERNSHIP") {
+    if (key === "company") return "Company";
+    if (key === "role") return "Role";
+    if (key === "duration") return "Duration";
+    if (key === "description") return "Description";
+    return key;
+  } else {
+    return key; // default fallback
+  }
+}
+
 
 
 // Skills options data
@@ -515,40 +534,55 @@ const skillsOptions = {
 // Custom syles for react-select component
 
 const customStyles = {
-    control: (provided, state) => ({
-        ...provided,
-        borderRadius: '0.5rem',
-        borderColor: state.isFocused ? '#22c55e' : '#d1d5db',
-        borderWidth: '1px',
-        boxShadow: state.isFocused ? '0 0 0 3px rgba(34, 197, 94, 0.1)' : 'none',
-        '&:hover': {
-            borderColor: '#22c55e',
-        },
-        minHeight: '42px',
-        padding: '2px',
-    }),
-    multiValue: (provided) => ({
-        ...provided,
-        backgroundColor: '#dcfce7',
-        borderRadius: '0.375rem',
-    }),
-    multiValueLabel: (provided) => ({
-        ...provided,
-        color: '#166534',
-        fontWeight: '500',
-    }),
-    multiValueRemove: (provided) => ({
-        ...provided,
-        color: '#166534',
-        ':hover': {
-            backgroundColor: '#22c55e',
-            color: 'white',
-        },
-    }),
-    placeholder: (provided) => ({
-        ...provided,
-        color: '#9ca3af',
-    }),
+  control: (provided, state) => ({
+    ...provided,
+    borderRadius: "0.5rem",
+    borderColor: state.isFocused ? "#22c55e" : "#d1d5db",
+    borderWidth: "1px",
+    boxShadow: state.isFocused ? "0 0 0 3px rgba(34, 197, 94, 0.1)" : "none",
+    "&:hover": {
+      borderColor: "#22c55e",
+    },
+    minHeight: "42px",
+    padding: "2px",
+  }),
+
+  multiValue: (provided) => ({
+    ...provided,
+    backgroundColor: "#dcfce7",
+    borderRadius: "0.375rem",
+  }),
+  multiValueLabel: (provided) => ({
+    ...provided,
+    color: "#166534",
+    fontWeight: "500",
+  }),
+  multiValueRemove: (provided) => ({
+    ...provided,
+    color: "#166534",
+    ":hover": {
+      backgroundColor: "#22c55e",
+      color: "white",
+    },
+  }),
+  placeholder: (provided) => ({
+    ...provided,
+    color: "#9ca3af",
+  }),
+
+  // 🔥 REQUIRED FOR DROPDOWN TO SHOW PROPERLY
+  menu: (provided) => ({
+    ...provided,
+    zIndex: 9999,
+  }),
+  menuList: (provided) => ({
+    ...provided,
+    zIndex: 9999,
+  }),
+  menuPortal: (provided) => ({
+    ...provided,
+    zIndex: 9999,
+  }),
 };
 
 
@@ -578,7 +612,7 @@ function isRequiredFieldsFilled(section) {
     // --------------------------------------------------------------
     const checkItem = (item) => {
         if (item?.canSkip) return true;     // Optional field → skip validation
-        if (item?.isLastFrom) return true;  // Last-form marker → skip validation
+        if (item?.isLastForm) return true;  // Last-form marker → skip validation
 
         return Boolean(clean(item?.answer)); // Check filled after cleaning HTML
     };
@@ -608,4 +642,4 @@ function isRequiredFieldsFilled(section) {
 
 
 
-export { SECTION_TITLES, LABEL_FORMATTERS, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled }
+export { SECTION_TITLES,  getLabel, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled }

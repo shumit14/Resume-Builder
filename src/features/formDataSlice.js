@@ -84,14 +84,48 @@ const formDataSlice = createSlice({
             }
         },
 
-        // Clear store data
-        clearStoreData(){
-            return {}
+      updateBackRender(state){
+            if (state.currentForm === FORM_SECTIONS.OBJECTIVE) {
+                state.currentForm = FORM_SECTIONS.INTRO;
+                state.renderingQuestions = state.intro;
+            }
+
+            else if (state.currentForm === FORM_SECTIONS.SKILLS) {
+                state.currentForm = FORM_SECTIONS.OBJECTIVE;
+                state.renderingQuestions = state.objective;
+            }
+
+            else if (state.currentForm === FORM_SECTIONS.EXPERIENCE) {
+                state.currentForm = FORM_SECTIONS.SKILLS;
+                state.renderingQuestions = state.skills;
+            }
+
+            else if (state.currentForm === FORM_SECTIONS.PROJECT) {
+                if (state.experience) {
+                    state.currentForm = FORM_SECTIONS.EXPERIENCE;
+                    state.renderingQuestions = state.experience;
+                } else {
+                    state.currentForm = FORM_SECTIONS.SKILLS;
+                    state.renderingQuestions = state.skills;
+                }
+            }
+
+            else if (state.currentForm === FORM_SECTIONS.EDUCATION) {
+                state.currentForm = FORM_SECTIONS.PROJECT;
+                state.renderingQuestions = state.projects;
+            }
+
+            else if (state.currentForm === FORM_SECTIONS.CERTIFICATIONS) {
+                state.currentForm = FORM_SECTIONS.EDUCATION;
+                state.renderingQuestions = state.education;
+            }
+        },
+
+        clearStoreData() {
+            return {};
         }
-
-
     }
-})
+});
 
-export const { updateData, updateFormRender, updateStoreData,clearStoreData } = formDataSlice.actions
+export const { updateData, updateFormRender,updateBackRender, updateStoreData,clearStoreData } = formDataSlice.actions
 export default formDataSlice.reducer

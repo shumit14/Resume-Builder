@@ -7,22 +7,23 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
   const [isAILoading, setIsAILoading] = useState(false);
   const [error, setError] = useState("");
   const [isEditorReady, setIsEditorReady] = useState(false);
+   const darkMode = useSelector((state) => state.theme);
 
   const validateEditorContent = (content) => {
     setError("");
 
     const text = content.replace(/<[^>]*>/g, "").trim();
-
+     // CHECK FOR TEXT
     if (!item.canSkip && !text) {
       setError("This field is required");
       return false;
     }
-
+       //CHECK FOR MINIMUM LENGTH
     if (item.minLength && text.length < item.minLength) {
       setError(`Minimum ${item.minLength} characters required`);
       return false;
     }
-
+   //CHECK FOR MAXIMUM LENGTH
     if (item.maxLength && text.length > item.maxLength) {
       setError(`Maximum ${item.maxLength} characters allowed`);
       return false;
@@ -31,9 +32,12 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
     return true;
   };
 
+
+  //On change of editor text this function checks wheather text meets the Max,Min rule
   const handleEditorChange = (content) => {
+    // console.log(content,"CONTANT FROM TEXT EDITOR")
     validateEditorContent(content);
-    inputChange(content, item, subsectionKey);
+    inputChange(content,item,subsectionKey);
   };
 
   const handleAIGenerate = async () => {
@@ -68,9 +72,9 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
             type="button"
             onClick={handleAIGenerate}
             disabled={isAILoading}
-            className="px-3 py-1.5 text-sm bg-purple-500 text-white rounded-lg"
+            className={`${darkMode ? 'bg-purple-600 hover:bg-purple-700' : 'bg-purple-500 hover:bg-purple-600'} px-3 py-1.5 text-sm text-white rounded-lg transition-colors`}
           >
-            {isAILoading ? "Generating..." : "Generate with AI"}
+            {isAILoading ? "Generating..." : "Optimise from AI"}
           </button>
         </div>
       )}

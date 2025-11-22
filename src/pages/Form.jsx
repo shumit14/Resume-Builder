@@ -8,7 +8,7 @@ function Form() {
 
     const [submittedFormCount, setSubmittedFormCount] = useState(1)
     const dispatch = useDispatch()
-
+    const darkMode = useSelector((state) => state.theme); // Get dark mode from Redux
     // If page refreshes take stored data from local storage and update the store
     useEffect(() => {
 
@@ -34,11 +34,11 @@ function Form() {
 
 
     return (
-        <div className='min-h-screen flex flex-col mt-20 items-center p-4'>
+        <div className={`${darkMode ? 'bg-gray-700 text-white' : 'bg-white text-gray-900'} min-h-screen flex flex-col mt-16 items-center p-4 transition-colors`}>
 
                     {/* Progress Bar on TOP */}
                     <div className='w-full max-w-2xl mb-6'>
-                        <ProgressBar submittedFormCount={submittedFormCount} />
+                        <ProgressBar submittedFormCount={submittedFormCount} darkMode={darkMode}/>
                     </div>
 
                     {/* Render Forms */}
