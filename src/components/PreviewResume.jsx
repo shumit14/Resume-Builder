@@ -30,9 +30,19 @@ function PreviewResume({
       format: (v) => `+91 ${v}`,
     },
   };
+
   const intro = userData?.intro || [];
-  const userName = `${intro[0]?.answer || ""} ${intro[1]?.answer || ""}`
-  const fullName = userName.split(" ").map((word)=>word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+
+
+  let userName = "" 
+  const iconsArr = []
+  intro.map((item)=>{
+    if (item.displayQuestion.toLowerCase().includes("name")) userName += item.answer+" "
+    else{
+      iconsArr.push(item)
+    }
+  })
+  const fullName = userName.trim();
 
 
 
@@ -77,7 +87,7 @@ function PreviewResume({
             flexWrap: "wrap",
           }}
         >
-          {intro.slice(2).map((item) => {
+          {iconsArr.map((item) => {
             const conf = CONTACT_MAP[item.displayQuestion] || {};
 
             return (
