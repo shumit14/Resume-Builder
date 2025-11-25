@@ -99,6 +99,7 @@ function FormContainer({setSubmittedFormCount,submittedFormCount}) {
          // Previous Button Handler --
     function goBack() {
         dispatch(updateBackRender());
+        setSubmittedFormCount((prev)=>prev-1)
     }
 
     // disable button

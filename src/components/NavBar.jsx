@@ -2,9 +2,11 @@ import React from "react";
 import { IoMoon, IoSunnyOutline } from "react-icons/io5";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleTheme } from "../features/themeSlice";
+import { useNavigate } from "react-router-dom";
 
 function NavBar() {
     const darkMode = useSelector((state)=>state.theme)
+    const navigate = useNavigate()
 
     const dispatch = useDispatch()
 
@@ -23,6 +25,7 @@ function NavBar() {
           alt="AccioResume Logo"
           className="w-28 h-10 rounded-full"
           onError={(e) => (e.target.style.display = 'none')}
+          onClick={()=>navigate("/")}
         />
       </div>
 

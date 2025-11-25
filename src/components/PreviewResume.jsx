@@ -42,7 +42,10 @@ function PreviewResume({
       iconsArr.push(item)
     }
   })
-  const fullName = userName.trim();
+  const fullName = userName
+  .trim().split(" ")
+  .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+  .join(" ");;
 
 
 

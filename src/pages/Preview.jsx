@@ -40,8 +40,14 @@ function Preview() {
       input.style.backgroundImage = previousBgImage;
     });
 
+    setTimeout(() => {
+      navigate("/resume-success")
+    }, 2000);
+
 
   };
+
+
 
 
   console.log(store,'state data in preview effect')

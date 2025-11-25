@@ -1,29 +1,30 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 import { useSelector } from "react-redux";
+import { enhanceText } from "../utils/enhanceText/enhanceText";
 
 const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
   const editorRef = useRef(null);
   const [isAILoading, setIsAILoading] = useState(false);
   const [error, setError] = useState("");
   const [isEditorReady, setIsEditorReady] = useState(false);
-   const darkMode = useSelector((state) => state.theme);
+  const darkMode = useSelector((state) => state.theme);
 
   const validateEditorContent = (content) => {
     setError("");
 
     const text = content.replace(/<[^>]*>/g, "").trim();
-     // CHECK FOR TEXT
+    // CHECK FOR TEXT
     if (!item.canSkip && !text) {
       setError("This field is required");
       return false;
     }
-       //CHECK FOR MINIMUM LENGTH
+    //CHECK FOR MINIMUM LENGTH
     if (item.minLength && text.length < item.minLength) {
       setError(`Minimum ${item.minLength} characters required`);
       return false;
     }
-   //CHECK FOR MAXIMUM LENGTH
+    //CHECK FOR MAXIMUM LENGTH
     if (item.maxLength && text.length > item.maxLength) {
       setError(`Maximum ${item.maxLength} characters allowed`);
       return false;
@@ -37,19 +38,47 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
   const handleEditorChange = (content) => {
     // console.log(content,"CONTANT FROM TEXT EDITOR")
     validateEditorContent(content);
-    inputChange(content,item,subsectionKey);
+    inputChange(content, item, subsectionKey);
   };
 
   const handleAIGenerate = async () => {
-    setIsAILoading(true);
-    await new Promise((res) => setTimeout(res, 1500));
+    setError("");
+    try {
+      setIsAILoading(true);
 
-    const aiText = "<p>This is AI generated content.</p>";
-    editorRef.current?.setContent(aiText);
-    handleEditorChange(aiText);
+      if (!editorRef.current) {
+        setError("Editor not ready.");
+        return;
+      }
 
-    setIsAILoading(false);
+      const rawText = editorRef.current.getContent({ format: "text" }) || "";
+      console.log(rawText)
+
+      let aiSuggestionResult = "";
+
+      try {
+        // enhanceText now throws on error and returns string on success
+        aiSuggestionResult = await enhanceText(rawText, item.maxLength, item.minLength);
+      } catch (err) {
+        // show a friendly message and also log the underlying error
+        console.error("AI call failed:", err.message || err);
+        return;
+      }
+      // setContent is synchronous-ish but returns nothing — still await in case plugin returns a promise
+      await editorRef.current.setContent(aiSuggestionResult);
+
+      // update Redux using the same inputChange function you already use.
+      // Make sure your inputChange signature matches: (value, id, subsectionKey)
+      inputChange(aiSuggestionResult, item.id, subsectionKey);
+
+      // Optional: force validation/run the handler that your editor change normally uses:
+      handleEditorChange(aiSuggestionResult);
+
+    } finally {
+      setIsAILoading(false);
+    }
   };
+
 
   const currentForm = useSelector((state) => state.formData.currentForm);
   const [isBulletPoint, setIsBulletPoint] = useState(false);
@@ -94,6 +123,7 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
             setIsEditorReady(true);
           }}
           value={item.answer || ""}
+          
           onEditorChange={handleEditorChange}
           init={{
             width: "100%",

@@ -7,6 +7,7 @@ import Preview from './pages/Preview'
 import Home from './pages/Home'
 import Form from './pages/Form'
 import NavBar from './components/NavBar'
+import ResumeSuccessPage from './pages/ResumeSuccessPage'
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
            <Route path="/" element={<Home />} />
            <Route path="/userDetails" element={<Form />} />
            <Route path="/preview" element={<Preview />} />
+           <Route path="/resume-success" element={<ResumeSuccessPage />} />
         </Routes>
 
       </BrowserRouter>

@@ -1,4 +1,7 @@
 import { nanoid } from "@reduxjs/toolkit";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
+import {BsPhoneFill} from "react-icons/bs";
 const FORM_SECTIONS = {
     INTRO: "intro",
     OBJECTIVE: "objective",
@@ -82,19 +85,21 @@ const intro = [
         type: "text",
         answer: "",
     },
-    { displayQuestion: "Git Link", id: nanoid(), type: "url", answer: "" },
+    { displayQuestion: "Git Link", id: nanoid(), type: "url", answer: "" , icon: FaGithub},
     {
         displayQuestion: "LinkedIn Link",
         id: nanoid(),
         type: "url",
         answer: "",
+        icon: FaLinkedin ,
     },
-    { displayQuestion: "email", id: nanoid(), type: "mail", answer: "" },
+    { displayQuestion: "email", id: nanoid(), type: "email", answer: "", icon: HiOutlineMail },
     {
         displayQuestion: "Phone Number",
         id: "mobile",
         type: "number",
         answer: "",
+        icon: BsPhoneFill
     },
 ]
 
