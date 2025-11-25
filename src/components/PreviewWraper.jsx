@@ -323,8 +323,6 @@ function PreviewWraper() {
 
                 </div>
 
-
-
                 {projectKeys.map((key, index) => {
                     const projectData = userData.projects[key];
                     if (!hasSection(projectData)) return null;

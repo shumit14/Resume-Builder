@@ -590,9 +590,6 @@ const customStyles = {
 function isRequiredFieldsFilled(section) {
     if (!section) return false;
 
-    // --------------------------------------------------------------
-    // CLEAN FUNCTION (BEGINNER FRIENDLY)
-    // --------------------------------------------------------------
     // Some answers (especially from text editor) may
     // contain HTML tags such as <p></p> or &nbsp; even when empty.
     // This clean() function removes:
@@ -602,14 +599,12 @@ function isRequiredFieldsFilled(section) {
     // --------------------------------------------------------------
     const clean = (val = "") => {
         return val
-            .replace(/<[^>]*>/g, "")   // remove HTML tags like <p>, <br>, <b>...
-            .replace(/&nbsp;/g, "")    // remove HTML non-breaking spaces
-            .trim();                   // remove normal leading/trailing spaces
+            .replace(/<[^>]*>/g, "")   
+            .replace(/&nbsp;/g, "")    
+            .trim();                   
     };
 
-    // --------------------------------------------------------------
     // Function to check if a single item is valid
-    // --------------------------------------------------------------
     const checkItem = (item) => {
         if (item?.canSkip) return true;     // Optional field → skip validation
         if (item?.isLastForm) return true;  // Last-form marker → skip validation
@@ -617,17 +612,13 @@ function isRequiredFieldsFilled(section) {
         return Boolean(clean(item?.answer)); // Check filled after cleaning HTML
     };
 
-    // --------------------------------------------------------------
     // IF THE SECTION IS AN ARRAY
-    // --------------------------------------------------------------
     if (Array.isArray(section)) {
         const check = section.every((item) => checkItem(item));
         return check;
     }
 
-    // --------------------------------------------------------------
     // IF THE SECTION IS AN OBJECT (nested sections)
-    // --------------------------------------------------------------
     if (typeof section === "object") {
         const check = Object.values(section).every((subArray) => {
             // HERE SUBARRAYS ARE IN ARRAY FORMAT ACCORDING TO DS IN constant.js
@@ -642,4 +633,96 @@ function isRequiredFieldsFilled(section) {
 
 
 
-export { SECTION_TITLES,  getLabel, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled }
+// Validate form to fill all required fields
+function validateField(item, allItems = []) {
+  const value = String(item?.answer || "").trim();
+
+  
+  // EMAIL VALIDATION
+  
+  if (item.type === "mail") {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(value)) {
+      return { valid: false, message: "Please enter a valid email address" };
+    }
+  }
+
+  
+  // LINKEDIN VALIDATION
+  
+  if (item.displayQuestion?.toLowerCase().includes("linkedin")) {
+    if (!value.startsWith("https://www.linkedin.com/")) {
+      return {
+        valid: false,
+        message: "LinkedIn link must start with https://www.linkedin.com/",
+      };
+    }
+  }
+
+  
+  // GITHUB VALIDATION
+  
+  if (item.displayQuestion?.toLowerCase().includes("git")) {
+    if (!value.startsWith("https://github.com/")) {
+      return {
+        valid: false,
+        message: "GitHub link must start with https://github.com/",
+      };
+    }
+  }
+
+  
+  // GENERAL URL VALIDATION
+  
+  if (item.type === "url") {
+    try {
+      new URL(value);
+    } catch {
+      return { valid: false, message: "Please enter a valid URL" };
+    }
+  }
+
+  
+  // PHONE NUMBER VALIDATION
+  
+  if (item.type === "number") {
+    const phonePattern = /^[0-9]{10}$/;
+    if (!phonePattern.test(value)) {
+      return {
+        valid: false,
+        message: "Phone number must be exactly 10 digits",
+      };
+    }
+  }
+
+  
+  // START DATE VALIDATION (start <= end)
+  if (item.type === "date" && item.displayQuestion.toLowerCase().includes("start")) {
+    const endItem = allItems.find(i =>
+      i.type === "date" &&
+      i.displayQuestion.toLowerCase().includes("end")
+    );
+
+    if (endItem?.answer) {
+      const start = new Date(value);
+      const end = new Date(endItem.answer);
+
+      if (start >= end) {
+        return {
+          valid: false,
+          message: "Start Date cannot be after End Date",
+        };
+      }
+    }
+  }
+
+  // IF NOTHING FAILED
+  
+  return { valid: true, message: "" };
+}
+
+
+
+
+
+export { SECTION_TITLES,  getLabel, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled ,validateField}
