@@ -35,7 +35,7 @@ function Form() {
 
 
     return (
-        <div className={`${darkMode ? 'bg-gray-700 text-white' : 'bg-white text-gray-900'} min-h-screen flex flex-col mt-16 items-center p-4 transition-colors`}>
+        <div className={`${darkMode ? 'bg-gray-700 text-white' : 'bg-white text-gray-900'} w-full min-h-screen flex flex-col mt-16 items-center p-4 transition-colors`}>
 
             {/* Progress Bar on TOP */}
             <div className='w-full max-w-2xl mb-6'>
@@ -43,9 +43,25 @@ function Form() {
             </div>
 
             {/* Render Forms */}
-            <div className='w-full max-w-2xl'>
-                <FormContainer setSubmittedFormCount={setSubmittedFormCount} submittedFormCount={submittedFormCount} />
+            <div className="w-full max-w-7xl mx-80 flex items-center justify-between gap-12 mt-12">
+
+                {/* Left Image */}
+                <img
+                    src="https://files.catbox.moe/c19qnc.png"
+                    className="w-[380px] h-auto object-contain -mt-10"
+                    alt="Illustration"
+                />
+
+                {/* Right Form */}
+                <div className="flex-1 flex justify-center">
+                    <FormContainer
+                        setSubmittedFormCount={setSubmittedFormCount}
+                        submittedFormCount={submittedFormCount}
+                    />
+                </div>
             </div>
+
+
 
             <ToastContainer
                 position="top-right"

@@ -115,7 +115,7 @@ useEffect(() => {
 
 
     return (
-        <div className={`${darkMode ? 'bg-gray-600 text-white' : 'bg-white text-gray-900'} py-8 px-4 min-h-screen overflow-y-auto`}>
+        <div className={`${darkMode ? 'bg-gray-600 text-white' : 'bg-white text-gray-900'} py-8 px-4 rounded-lg shadow-lg w-full transition-colors`}>
             <div className="max-w-3xl mx-auto">
                 {/* Section Title */}
                 <h2 className="text-2xl font-bold mb-6">{sectionTitle}</h2>
