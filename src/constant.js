@@ -727,7 +727,31 @@ function validateField(item, allItems = []) {
 }
 
 
+function shortenUrl(url) {
+  try {
+    const u = new URL(url);
+
+    let path = u.pathname.replace(/\/$/, ""); // remove trailing slash
+    const parts = path.split("/").filter((item)=>item); //
+
+
+    if (u.hostname.includes("github.com")) {
+      return `github.com/${parts[0]}`;
+    }
+
+    if (u.hostname.includes("linkedin.com")) {
+      const clean = parts[1]?.split("-").slice(0, 2).join("-"); 
+      return `linkedin.com/in/${clean}`;
+    }
+
+    return `${u.hostname}/${parts[0] || ""}`;
+  } catch (e) {
+    return url;
+  }
+}
 
 
 
-export { SECTION_TITLES,  getLabel, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled ,validateField}
+
+
+export { SECTION_TITLES,  getLabel, templates, TEMPLATES_ID, initialState, SKIPPABLE_FORMS, experience, FORM_SECTIONS, skillsOptions, customStyles,isRequiredFieldsFilled ,validateField, shortenUrl}

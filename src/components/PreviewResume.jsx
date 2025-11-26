@@ -2,6 +2,7 @@ import React from "react";
 import { BsPhoneFill } from "react-icons/bs";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
+import { shortenUrl } from "../constant";
 
 function PreviewResume({
   userData,
@@ -32,7 +33,6 @@ function PreviewResume({
   };
 
   const intro = userData?.intro || [];
-
 
   let userName = "" 
   const iconsArr = []
@@ -116,7 +116,7 @@ function PreviewResume({
                       textDecoration: "underline",
                     }}
                   >
-                    {item.answer}
+                    {shortenUrl(item.answer)}
                   </a>
                 ) : (
                   <span>

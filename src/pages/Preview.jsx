@@ -1,18 +1,20 @@
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import PreviewWraper from '../components/PreviewWraper';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 
 
 function Preview() {
 
-  const store = useSelector((state)=>state.formData)
+  const store = useSelector((state) => state.formData)
   const navigate = useNavigate()
+  const [isDownloading, setIsDownloading] = useState(false);
 
 
   const handleDownload = () => {
+    setIsDownloading(true);
     const input = document.getElementById("divToPrint");
 
     // BACKUP old styles
@@ -23,7 +25,7 @@ function Preview() {
     input.style.background = "white";
     input.style.backgroundImage = "none";
 
-    
+
     html2canvas(input, { scale: 3 }).then((canvas) => {
       const imgData = canvas.toDataURL("image/png");
       const pdf = new jsPDF("p", "mm", "a4");
@@ -41,28 +43,28 @@ function Preview() {
     });
 
     setTimeout(() => {
-      navigate("/resume-success")
+      setIsDownloading(false);
+      navigate("/resume-success");
     }, 2000);
-
 
   };
 
 
 
 
-  console.log(store,'state data in preview effect')
-  useEffect(()=>{
-    if(!store && !localStorage.getItem("userData")){
+  console.log(store, 'state data in preview effect')
+  useEffect(() => {
+    if (!store && !localStorage.getItem("userData")) {
       navigate("/")
     }
-  },[])
+  }, [])
 
 
   return (
     <div className="min-h-screen flex  from-gray-50 to-green-50 p-8">
 
 
-      <PreviewWraper/>
+      <PreviewWraper />
 
 
       {/* Right Side Empty Area (Optional) */}
@@ -75,7 +77,7 @@ function Preview() {
         className=" hide fixed bottom-8 right-10 bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full shadow-lg font-medium transition-all hover:scale-105 cursor-pointer"
         onClick={handleDownload}
       >
-        📄 Download as PDF
+        {isDownloading ? "⏳ Downloading..." : "📄 Download as PDF"}
       </button>
     </div>
   )

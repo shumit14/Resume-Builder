@@ -110,7 +110,9 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
 
       {/* --- Skeleton Overlay --- */}
       {!isEditorReady && (
-        <div className="absolute inset-0 h-[100px] w-full rounded-lg bg-gray-200 animate-pulse z-10"></div>
+        <div
+          className="absolute inset-0 w-full rounded-lg bg-gray-200 animate-pulse z-10" style={{ height: 300 }}
+        ></div>
       )}
 
       {/* --- Editor Wrapper (fade in after load) --- */}
@@ -123,7 +125,7 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
             setIsEditorReady(true);
           }}
           value={item.answer || ""}
-          
+
           onEditorChange={handleEditorChange}
           init={{
             width: "100%",
