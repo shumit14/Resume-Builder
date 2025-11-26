@@ -8,26 +8,28 @@ import Home from './pages/Home'
 import Form from './pages/Form'
 import NavBar from './components/NavBar'
 import ResumeSuccessPage from './pages/ResumeSuccessPage'
-
+import ErrorFallback from './components/ErrorFallback'
+import { ErrorBoundary } from 'react-error-boundary'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
-    <>
-      <BrowserRouter>
+    <BrowserRouter>
       <NavBar />
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
 
         <Routes>
-           <Route path="/" element={<Home />} />
-           <Route path="/userDetails" element={<Form />} />
-           <Route path="/preview" element={<Preview />} />
-           <Route path="/resume-success" element={<ResumeSuccessPage />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/userDetails" element={<Form />} />
+          <Route path="/preview" element={<Preview />} />
+          <Route path="/resume-success" element={<ResumeSuccessPage />} />
         </Routes>
+      </ErrorBoundary>
 
-      </BrowserRouter>
+    </BrowserRouter >
 
-    </>
+
   )
 }
 

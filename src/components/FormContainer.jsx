@@ -1,16 +1,16 @@
 
 
 import { useDispatch, useSelector } from 'react-redux'
-import { updateData, updateFormRender, updateStoreData ,updateBackRender} from '../features/formDataSlice'
-import { FORM_SECTIONS,getLabel, SECTION_TITLES, isRequiredFieldsFilled,validateField } from '../constant'
+import { updateData, updateFormRender, updateStoreData, updateBackRender } from '../features/formDataSlice'
+import { FORM_SECTIONS, getLabel, SECTION_TITLES, isRequiredFieldsFilled, validateField } from '../constant'
 import { useNavigate } from 'react-router-dom'
 
 import RenderingBasicForm from './RenderBasicForm'
 import NestedForm from './NestedForm'
 import { useEffect, useState } from 'react'
 
-function FormContainer({setSubmittedFormCount,submittedFormCount}) {
- 
+function FormContainer({ setSubmittedFormCount, submittedFormCount }) {
+
     const currentForm = useSelector((state) => state.formData.currentForm)
     const renderingArray = useSelector((state) => state.formData.renderingQuestions)
     const darkMode = useSelector((state) => state.theme);
@@ -26,63 +26,63 @@ function FormContainer({setSubmittedFormCount,submittedFormCount}) {
     let isNested = false;
     //  Check if renderingArray exists and is an object (not an array)
     if (renderingArray && typeof renderingArray === "object" && !Array.isArray(renderingArray)) {
-    // Get all the values inside the object
-    const values = Object.values(renderingArray || {}); 
-    // Check if every value inside the object is an array Get all the values inside the object
-    const allValuesAreArrays = values.every((value) => Array.isArray(value));
-    isNested = allValuesAreArrays;
+        // Get all the values inside the object
+        const values = Object.values(renderingArray || {});
+        // Check if every value inside the object is an array Get all the values inside the object
+        const allValuesAreArrays = values.every((value) => Array.isArray(value));
+        isNested = allValuesAreArrays;
     }
     // On submit of form     -----
     function getData(e) {
-    e.preventDefault()
+        e.preventDefault()
 
-    // If already disabled stop multiple submits
-    if (isDisabled) return;
+        // If already disabled stop multiple submits
+        if (isDisabled) return;
 
-    // Validate all fields filled
-    if(!isRequiredFieldsFilled(renderingArray)){
-        return
+        // Validate all fields filled
+        if (!isRequiredFieldsFilled(renderingArray)) {
+            return
+        }
+
+
+        // Data update in store (MOVED BEFORE THE IF CHECK)
+        dispatch(updateFormRender())
+
+        // Check if current form is last form - USE isFinalSection instead!
+        if (isFinalSection) {
+            navigate('/preview')
+        }
+
+        // Update count of form submitted count in local storage 
+        localStorage.setItem("submittedFormCount", submittedFormCount + 1)
+
+        // Increase form submit count
+        setSubmittedFormCount((prev) => prev + 1)
     }
-
-
-    // Data update in store (MOVED BEFORE THE IF CHECK)
-    dispatch(updateFormRender())
-    
-    // Check if current form is last form - USE isFinalSection instead!
-    if (isFinalSection) {
-        navigate('/preview')
-    }
-
-    // Update count of form submitted count in local storage 
-    localStorage.setItem("submittedFormCount",submittedFormCount)
-
-    // Increase form submit count
-    setSubmittedFormCount((prev)=>prev+1)
-}
 
 
     // Update answer for each question in store
     function inputChange(text, item, subSectionKey = null) {
 
-      // UPDATE FIELD VALUE , VALIDATE
-       const updatedItem = { ...item, answer: text };
+        // UPDATE FIELD VALUE , VALIDATE
+        const updatedItem = { ...item, answer: text };
 
-           // Run validation for this specific field
-    const result = validateField(updatedItem);
+        // Run validation for this specific field
+        const result = validateField(updatedItem);
 
         setErrors((prev) => {
-      const copy = { ...prev };
+            const copy = { ...prev };
 
-      if (!result.valid) {
-        // If field has error → store message
-        copy[item.id] = result.message;
-      } else {
-        // If field is correct → remove error
-        delete copy[item.id];
-      }
+            if (!result.valid) {
+                // If field has error → store message
+                copy[item.id] = result.message;
+            } else {
+                // If field is correct → remove error
+                delete copy[item.id];
+            }
 
-      return copy;
-    });
+            return copy;
+        });
 
 
 
@@ -91,27 +91,28 @@ function FormContainer({setSubmittedFormCount,submittedFormCount}) {
                 answer: text,
                 questionId: item.id,
                 section: currentForm,
-                 subSectionKey: subSectionKey || null  // Ensure it's null if undefined
+                subSectionKey: subSectionKey || null  // Ensure it's null if undefined
             }))
 
     }
 
-         // Previous Button Handler --
+    // Previous Button Handler --
     function goBack() {
         dispatch(updateBackRender());
-        setSubmittedFormCount((prev)=>prev-1)
+        // when th eform count 0 then prev-1 = -1 it will get issue
+        setSubmittedFormCount(prev => Math.max(prev - 1, 0))
     }
 
     // disable button
-useEffect(() => {
-    // Check if required fields are filled
-    const filled = isRequiredFieldsFilled(renderingArray);
+    useEffect(() => {
+        // Check if required fields are filled
+        const filled = isRequiredFieldsFilled(renderingArray);
 
-    // Disable button if NOT filled
-    setIsDisabled(!filled);
+        // Disable button if NOT filled
+        setIsDisabled(!filled);
 
-    console.log("Fields filled?", filled);
-}, [renderingArray]);
+        console.log("Fields filled?", filled);
+    }, [renderingArray]);
 
 
     return (
@@ -122,12 +123,12 @@ useEffect(() => {
 
                 {/* Form */}
                 <form className={`${darkMode ? 'bg-gray-800 shadow-lg text-white' : 'bg-white shadow-md'} p-6 rounded-lg transition-colors`}
-                 onSubmit={getData}>
+                    onSubmit={getData}>
                     {isNested ? (
                         <NestedForm
                             nestedData={renderingArray}
                             section={currentForm}
-                           labelFormatter={(key) => getLabel(currentForm, key)}
+                            labelFormatter={(key) => getLabel(currentForm, key)}
                             inputChange={inputChange}
                         />
                     ) : (
@@ -135,16 +136,16 @@ useEffect(() => {
                             questions={Array.isArray(renderingArray) ? renderingArray : Object.values(renderingArray || {})}
                             inputChange={inputChange}
                             section={currentForm}
-                              errors={errors}  // error
+                            errors={errors}  // error
                             labelFormatter={(key) => getLabel(currentForm, key)}
-                           //  Ensure it's null if undefined
+                        //  Ensure it's null if undefined
                         />
                     )}
 
                     {/* Submit Button */}
                     <div className="flex justify-end mt-6 relative">
                         {/* Previous Button */}
-                         {currentForm !== FORM_SECTIONS.INTRO && (
+                        {currentForm !== FORM_SECTIONS.INTRO && (
                             <button
                                 type="button"
                                 onClick={goBack}
@@ -153,7 +154,7 @@ useEffect(() => {
                                 Previous
                             </button>
                         )}
-                           {/* Next / Submit */}
+                        {/* Next / Submit */}
                         <button
                             type="submit"
                             disabled={isDisabled}

@@ -49,8 +49,7 @@ const formDataSlice = createSlice({
         // On submit of form
         updateFormRender(state) {
 
-            // Store user entered data on submit of each form
-            localStorage.setItem("userData", JSON.stringify(state))
+            
 
             if (state.currentForm === FORM_SECTIONS.INTRO) {
                 state.currentForm = FORM_SECTIONS.OBJECTIVE;
@@ -78,13 +77,16 @@ const formDataSlice = createSlice({
                 state.currentForm = FORM_SECTIONS.EDUCATION;
                 state.renderingQuestions = state.education;
             }
-            else if(state.currentForm === FORM_SECTIONS.EDUCATION){
+            else if (state.currentForm === FORM_SECTIONS.EDUCATION) {
                 state.currentForm = FORM_SECTIONS.CERTIFICATIONS
                 state.renderingQuestions = state.certifications
             }
+
+            // Store user entered data on submit of each form
+            localStorage.setItem("userData", JSON.stringify(state))
         },
 
-      updateBackRender(state){
+        updateBackRender(state) {
             if (state.currentForm === FORM_SECTIONS.OBJECTIVE) {
                 state.currentForm = FORM_SECTIONS.INTRO;
                 state.renderingQuestions = state.intro;
@@ -119,6 +121,9 @@ const formDataSlice = createSlice({
                 state.currentForm = FORM_SECTIONS.EDUCATION;
                 state.renderingQuestions = state.education;
             }
+
+            // SAVE STATE ON PREVIOUS   
+            localStorage.setItem("userData", JSON.stringify(state))
         },
 
         clearStoreData() {
@@ -127,5 +132,5 @@ const formDataSlice = createSlice({
     }
 });
 
-export const { updateData, updateFormRender,updateBackRender, updateStoreData,clearStoreData } = formDataSlice.actions
+export const { updateData, updateFormRender, updateBackRender, updateStoreData, clearStoreData } = formDataSlice.actions
 export default formDataSlice.reducer

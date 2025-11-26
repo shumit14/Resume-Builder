@@ -1,5 +1,5 @@
 import React from "react";
-import { IoMoon, IoSunnyOutline } from "react-icons/io5";
+import { IoHome, IoMoon, IoSunnyOutline } from "react-icons/io5";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleTheme } from "../features/themeSlice";
 import { useNavigate } from "react-router-dom";
@@ -27,6 +27,21 @@ function NavBar() {
           onError={(e) => (e.target.style.display = 'none')}
           onClick={()=>navigate("/")}
         />
+      </div>
+
+      {/* Home button  */}
+      <div className="w-full max-w-2xl flex justify-end mb-4">
+        <button
+          onClick={() => navigate("/")}
+          title="Go Home"
+          className={`${
+            darkMode
+              ? "text-white hover:text-green-400"
+              : "text-gray-700 hover:text-blue-600"
+          } transition-colors absolute right-30 bottom-3`}
+        >
+          <IoHome size={38} />
+        </button>
       </div>
 
       <button

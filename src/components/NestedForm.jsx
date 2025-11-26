@@ -82,15 +82,6 @@ const NestedForm = ({ nestedData, section, labelFormatter, inputChange }) => {
 
                 return (
                   <>
-                    {canSkip && !isSkipped && (
-                      <button
-                        onClick={handleSkipTab}
-                        type="button"
-                        className="text-sm text-gray-600 hover:text-gray-800 underline"
-                      >
-                        Skip this section
-                      </button>
-                    )}
 
                     {isSkipped && (
                       <span className="text-xs text-orange-600 bg-orange-100 px-3 py-1 rounded-full">

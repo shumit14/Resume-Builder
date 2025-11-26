@@ -5,19 +5,23 @@ import TextEditor from "./TextEditor";
 
 
 const RenderingBasicForm = ({ questions, inputChange, section, subsectionKey }) => {
-    const darkMode = useSelector((state) => state.theme);
-  console.log(questions,"render the questions ")
+  const darkMode = useSelector((state) => state.theme);
+  console.log(questions, "render the questions ")
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-      {questions.map((item,idx) => (
+      {questions.map((item, idx) => (
         <div
-         key={item.id || idx}
+          key={item.id || idx}
           className={`${item.isEditorEnabled ? "col-span-2" : ""}`}>
-            {/* Label Section */}
+          {/* Label Section */}
           <div className="flex justify-between items-center mb-2">
             <label className={`${darkMode ? 'text-gray-200' : 'text-gray-700'} block text-sm font-medium`}>
               {item.displayQuestion}
+              {/* asterisk for required fields */}
+              {!item.canSkip && !item.isLastForm && (
+                <span className={`${darkMode ? 'text-gray-200 ml-1' : 'text-gray-700 ml-1'}`}>*</span>
+              )}
             </label>
 
             {item.canSkip && (
@@ -34,13 +38,13 @@ const RenderingBasicForm = ({ questions, inputChange, section, subsectionKey }) 
               section={section}
               inputChange={inputChange}
               subsectionKey={subsectionKey}
-               darkMode={darkMode} // Pass darkMode to MultiSelect
+              darkMode={darkMode} // Pass darkMode to MultiSelect
             />
 
-          )} 
-          
-          
-      {/* If NOT MultiSelect, show Editor OR Input */}
+          )}
+
+
+          {/* If NOT MultiSelect, show Editor OR Input */}
           {!item.isMultiSelect && item.isEditorEnabled && (
             <TextEditor
               key={item.id}
@@ -48,7 +52,7 @@ const RenderingBasicForm = ({ questions, inputChange, section, subsectionKey }) 
               section={section}
               inputChange={inputChange}
               subsectionKey={subsectionKey}
-               darkMode={darkMode} // Pass darkMode to TextEditor
+              darkMode={darkMode} // Pass darkMode to TextEditor
             />
           )}
 
