@@ -108,38 +108,43 @@ const TextEditor = ({ item, section, inputChange, subsectionKey }) => {
         </div>
       )}
 
-      {/* --- Skeleton Overlay --- */}
-      {!isEditorReady && (
+      <div className="relative w-full" style={{ height: 300 }}>
+
+        {/* Skeleton Loader (Only Visible Before Load) */}
+        {!isEditorReady && (
+          <div className="absolute inset-0 rounded-lg bg-gray-200 animate-pulse z-10"></div>
+        )}
+
+        {/* Editor (Fades in)**/}
         <div
-          className="absolute inset-0 w-full rounded-lg bg-gray-200 animate-pulse z-10" style={{ height: 300 }}
-        ></div>
-      )}
+          className={`absolute inset-0 transition-opacity duration-300 ${isEditorReady ? "opacity-100" : "opacity-0"
+            }`}
+        >
+          <Editor
+            key={isBulletPoint}
+            apiKey="j8bl7dzuvvkrs2og2grjdqqjy1mx9rmujnys1y6fwej0q21m"
+            onInit={(evt, editor) => {
+              editorRef.current = editor;
+              setIsEditorReady(true);
+            }}
+            value={item.answer || ""}
+            onEditorChange={handleEditorChange}
+            init={{
+              width: "100%",
+              height: 300,
+              menubar: false,
+              statusbar: false,
+              plugins:
+                "lists advlist autolink link image preview anchor searchreplace code fullscreen table wordcount",
+              toolbar: isBulletPoint
+                ? "undo redo | formatselect | bold underline | bullist"
+                : "undo redo | formatselect | bold underline",
+            }}
+          />
+        </div>
 
-      {/* --- Editor Wrapper (fade in after load) --- */}
-      <div className={isEditorReady ? "opacity-100" : "opacity-0"}>
-        <Editor
-          key={isBulletPoint}
-          apiKey="j8bl7dzuvvkrs2og2grjdqqjy1mx9rmujnys1y6fwej0q21m"
-          onInit={(evt, editor) => {
-            editorRef.current = editor;
-            setIsEditorReady(true);
-          }}
-          value={item.answer || ""}
-
-          onEditorChange={handleEditorChange}
-          init={{
-            width: "100%",
-            height: 300,
-            menubar: false,
-            statusbar: false,
-            plugins:
-              "lists advlist autolink link image preview anchor searchreplace code fullscreen table wordcount",
-            toolbar: isBulletPoint
-              ? "undo redo | formatselect | bold underline | bullist "
-              : "undo redo | formatselect | bold underline",
-          }}
-        />
       </div>
+
 
       {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
       {item.maxLength && (

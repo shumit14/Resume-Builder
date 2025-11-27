@@ -1,9 +1,10 @@
 import FormContainer from '../components/FormContainer'
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import ProgressBar from '../components/ProgressBar'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateStoreData } from '../features/formDataSlice'
 import { Bounce, ToastContainer } from 'react-toastify'
+import CircularLoader from '../components/CircularLoader'
 
 function Form() {
 
@@ -11,6 +12,8 @@ function Form() {
     const dispatch = useDispatch()
     const darkMode = useSelector((state) => state.theme); // Get dark mode from Redux
     // If page refreshes take stored data from local storage and update the store
+
+    const LazyFormImageComponent = lazy(()=>import("../components/FormImage"))
     useEffect(() => {
 
         const locallyStoredUserData = localStorage.getItem("userData")
@@ -46,11 +49,9 @@ function Form() {
             <div className="w-full max-w-7xl mx-80 flex items-center justify-between gap-12 mt-12">
 
                 {/* Left Image */}
-                <img
-                    src="https://files.catbox.moe/c19qnc.png"
-                    className="w-[380px] h-auto object-contain -mt-10"
-                    alt="Illustration"
-                />
+                <Suspense fallback={<CircularLoader/>}>
+                    <LazyFormImageComponent/>
+                </Suspense>
 
                 {/* Right Form */}
                 <div className="flex-1 flex justify-center">
