@@ -1,0 +1,104 @@
+/* Template.css */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f7f7f7;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- A4 PRINT SETTINGS ---------- */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    margin: 0;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    box-shadow: 0;
+  }
+
+  * {
+    font-size: 93%;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.wrap {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  margin: 0 auto;
+  padding: 26px 32px;
+  box-sizing: border-box;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #222;
+  border-bottom: 1.6px solid #bfbfbf;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.contact {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+li {
+  margin: 3px 0;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sub-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: #333;
+}
+
+.light {
+  color: #666;
+  font-size: 14px;
+}

@@ -1,0 +1,491 @@
+{
+    "intro": [
+        {
+            "displayQuestion": "First Name",
+            "id": "naGPp2tPs5ODjPgQGdVqX",
+            "type": "text",
+            "answer": "shumit"
+        },
+        {
+            "displayQuestion": "Last Name",
+            "id": "asJ2H0pdyO1mrNOX34lav",
+            "type": "text",
+            "answer": "bhowmick"
+        },
+        {
+            "displayQuestion": "Git Link",
+            "id": "T2eariDLIcTgxjb4Z3NTG",
+            "type": "url",
+            "answer": "http://asa"
+        },
+        {
+            "displayQuestion": "LinkedIn Link",
+            "id": "_4HlPJ9iZn_s9qQfyiHoG",
+            "type": "url",
+            "answer": "http://asa"
+        },
+        {
+            "displayQuestion": "email",
+            "id": "02PIUoX4Tjcmge9av7b8b",
+            "type": "email",
+            "answer": "shumit@gmail.com"
+        },
+        {
+            "displayQuestion": "Phone Number",
+            "id": "mobile",
+            "type": "number",
+            "answer": "8598970755"
+        }
+    ],
+    "objective": [
+        {
+            "displayQuestion": "Objecive",
+            "id": "Tn0wDu_CL0w_uN1FTNInO",
+            "type": "textarea",
+            "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+            "isEditorEnabled": true,
+            "aiEnabled": true
+        }
+    ],
+    "skills": {
+        "languages": [
+            {
+                "displayQuestion": "Languages",
+                "id": "languages",
+                "type": "text",
+                "answer": "javascript",
+                "isMultiSelect": true
+            }
+        ],
+        "frameworks": [
+            {
+                "displayQuestion": "Frameworks",
+                "id": "frameworks",
+                "type": "text",
+                "answer": "react",
+                "isMultiSelect": true
+            }
+        ],
+        "database": [
+            {
+                "displayQuestion": "Databases",
+                "id": "database",
+                "type": "text",
+                "answer": "mysql",
+                "isMultiSelect": true,
+                "canSkip": true
+            }
+        ],
+        "others": [
+            {
+                "displayQuestion": "Other tools",
+                "id": "others",
+                "type": "text",
+                "answer": "github",
+                "isMultiSelect": true,
+                "canSkip": true
+            }
+        ]
+    },
+    "projects": {
+        "project1": [
+            {
+                "displayQuestion": "Project Name",
+                "id": "XBSeNQz_bs5Fi39lFTUbY",
+                "type": "text",
+                "answer": "sama",
+                "isFilled": false
+            },
+            {
+                "displayQuestion": "Project Description",
+                "id": "5PsGynJqexotYGwKd-yUf",
+                "type": "textarea",
+                "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+                "isEditorEnabled": true,
+                "aiEnabled": true
+            },
+            {
+                "displayQuestion": "Tech Stack",
+                "id": "7IkmJnuEap9PoTu6CizQc",
+                "type": "text",
+                "answer": "react"
+            },
+            {
+                "displayQuestion": "Live Link",
+                "id": "krSP4Xrpyt3AwLeDBiu0j",
+                "type": "url",
+                "answer": "http://asas"
+            }
+        ],
+        "project2": [
+            {
+                "displayQuestion": "Project Name",
+                "id": "XBSeNQz_bs5Fi39lFTUbY",
+                "type": "text",
+                "answer": "gama",
+                "isFilled": false
+            },
+            {
+                "displayQuestion": "Project Description",
+                "id": "5PsGynJqexotYGwKd-yUf",
+                "type": "textarea",
+                "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+                "isEditorEnabled": true,
+                "aiEnabled": true
+            },
+            {
+                "displayQuestion": "Tech Stack",
+                "id": "7IkmJnuEap9PoTu6CizQc",
+                "type": "text",
+                "answer": "mongoDB"
+            },
+            {
+                "displayQuestion": "Live Link",
+                "id": "krSP4Xrpyt3AwLeDBiu0j",
+                "type": "url",
+                "answer": "http://asdf"
+            }
+        ],
+        "project3": [
+            {
+                "displayQuestion": "Project Name",
+                "id": "XBSeNQz_bs5Fi39lFTUbY",
+                "type": "text",
+                "answer": "dama",
+                "isFilled": false
+            },
+            {
+                "displayQuestion": "Project Description",
+                "id": "5PsGynJqexotYGwKd-yUf",
+                "type": "textarea",
+                "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+                "isEditorEnabled": true,
+                "aiEnabled": true
+            },
+            {
+                "displayQuestion": "Tech Stack",
+                "id": "7IkmJnuEap9PoTu6CizQc",
+                "type": "text",
+                "answer": "sql"
+            },
+            {
+                "displayQuestion": "Live Link",
+                "id": "krSP4Xrpyt3AwLeDBiu0j",
+                "type": "url",
+                "answer": "http://ddss"
+            }
+        ]
+    },
+    "education": {
+        "school": [
+            {
+                "displayQuestion": "10th CGPA/Percentage",
+                "id": "ytCghxai1AZ5bYj2S267k",
+                "type": "text",
+                "answer": "85"
+            },
+            {
+                "displayQuestion": "School Name",
+                "id": "qTUMlxpQ6D6Ev_PUvccwd",
+                "type": "text",
+                "answer": "DUPS"
+            },
+            {
+                "displayQuestion": "Type Of Board",
+                "id": "69rxuCBFOx_260f8jHSA0",
+                "type": "text",
+                "answer": "CBSE"
+            },
+            {
+                "displayQuestion": "Start Date",
+                "id": "52z1D5beD1Q2lBNBP2Lal",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "End Date",
+                "id": "sMc-lPjfJ-x2J5seO0Gue",
+                "type": "date",
+                "answer": "1010-01-01"
+            }
+        ],
+        "higherSchool": [
+            {
+                "displayQuestion": "Education Type",
+                "id": "Hhmn2gHNIePJvXPo62uYz",
+                "element": "select",
+                "type": "text",
+                "answer": "12th",
+                "options": [
+                    {
+                        "value": "12th",
+                        "label": "12th"
+                    },
+                    {
+                        "value": "diploma",
+                        "label": "Diploma"
+                    }
+                ]
+            },
+            {
+                "displayQuestion": "Junior College Name",
+                "id": "Xu1NpXH0RIBE0CXywj_F6",
+                "type": "text",
+                "answer": "Shivaji"
+            },
+            {
+                "displayQuestion": "Type Of Stream",
+                "id": "mxXQzQKznJ4XcyJA_YJKz",
+                "type": "text",
+                "answer": "Science"
+            },
+            {
+                "displayQuestion": "Start Date",
+                "id": "KhYmPEkLPIQ9gnFV5RT_Z",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "End Date",
+                "id": "nmLjrIkZ3fYa4DETXhMIU",
+                "type": "date",
+                "answer": "1101-10-10"
+            }
+        ],
+        "Degree": [
+            {
+                "displayQuestion": "Degree CGPA/Percentage",
+                "id": "ncMkuN1-fdJXyMB857B-t",
+                "type": "text",
+                "answer": "8.5"
+            },
+            {
+                "displayQuestion": "College Name",
+                "id": "teP117W4ZRrRA7wbXBZwU",
+                "type": "text",
+                "answer": "SOA"
+            },
+            {
+                "displayQuestion": "Degree Type",
+                "id": "urj97d4hYHcEVglRO9H1W",
+                "element": "select",
+                "type": "text",
+                "answer": "btech",
+                "options": [
+                    {
+                        "value": "iti",
+                        "label": "ITI"
+                    },
+                    {
+                        "value": "ug",
+                        "label": "Undergraduate (UG)"
+                    },
+                    {
+                        "value": "ba",
+                        "label": "B.A"
+                    },
+                    {
+                        "value": "bsc",
+                        "label": "B.Sc"
+                    },
+                    {
+                        "value": "bcom",
+                        "label": "B.Com"
+                    },
+                    {
+                        "value": "bba",
+                        "label": "BBA"
+                    },
+                    {
+                        "value": "bca",
+                        "label": "BCA"
+                    },
+                    {
+                        "value": "btech",
+                        "label": "B.Tech / B.E"
+                    },
+                    {
+                        "value": "llb",
+                        "label": "LLB"
+                    },
+                    {
+                        "value": "mbbs",
+                        "label": "MBBS"
+                    }
+                ]
+            },
+            {
+                "displayQuestion": "Branch",
+                "id": "Ux_AXcESJAd80JBF4v7CO",
+                "type": "text",
+                "answer": "Mechatronics"
+            },
+            {
+                "displayQuestion": "Start Date",
+                "id": "MGR3hPxYsJcmJG-fLlsm7",
+                "type": "date",
+                "answer": "1110-10-10"
+            },
+            {
+                "displayQuestion": "End Date",
+                "id": "7R4ZNKs1v-FfQO3KVZRd0",
+                "type": "date",
+                "answer": "1000-10-10"
+            }
+        ]
+    },
+    "certifications": [
+        {
+            "displayQuestion": "Certification Name",
+            "id": "dr8ULhkQw3Nn5vc8XMXuR",
+            "type": "text",
+            "answer": "Accio"
+        },
+        {
+            "displayQuestion": "Verify Link",
+            "id": "E8MiIghtO1-D8dQyJ0PzD",
+            "type": "url",
+            "answer": "http://ddsa"
+        },
+        {
+            "displayQuestion": "Description",
+            "id": "PUWelOl2k1w_p_EvTpm06",
+            "type": "text",
+            "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+            "isEditorEnabled": true,
+            "aiEnabled": true,
+            "isLastForm": true
+        }
+    ],
+    "renderingQuestions": [
+        {
+            "displayQuestion": "Certification Name",
+            "id": "dr8ULhkQw3Nn5vc8XMXuR",
+            "type": "text",
+            "answer": "Accio"
+        },
+        {
+            "displayQuestion": "Verify Link",
+            "id": "E8MiIghtO1-D8dQyJ0PzD",
+            "type": "url",
+            "answer": "http://ddsa"
+        },
+        {
+            "displayQuestion": "Description",
+            "id": "PUWelOl2k1w_p_EvTpm06",
+            "type": "text",
+            "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+            "isEditorEnabled": true,
+            "aiEnabled": true,
+            "isLastForm": true
+        }
+    ],
+    "currentForm": "certifications",
+    "experience": {
+        "experience_1": [
+            {
+                "displayQuestion": "Company Name",
+                "id": "keVi5LyKS7OV1jgxuEPZG",
+                "type": "text",
+                "answer": "aero",
+                "isFilled": false
+            },
+            {
+                "displayQuestion": "Role / Position",
+                "id": "WnAn_JJe6SMbNNAZBZ4bj",
+                "type": "text",
+                "answer": "uav"
+            },
+            {
+                "displayQuestion": "Start Date",
+                "id": "QGFmeU3ZdxZmDH3m9N7ux",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "End Date",
+                "id": "V4oLSSU1yXHxaP90afWdd",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "description",
+                "id": "D_PIsptWUfVc26IssUcak",
+                "type": "textarea",
+                "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+                "isEditorEnabled": true,
+                "aiEnabled": true
+            }
+        ],
+        "experience_2": [
+            {
+                "displayQuestion": "Company Name",
+                "id": "keVi5LyKS7OV1jgxuEPZG",
+                "type": "text",
+                "answer": "aerody",
+                "isFilled": false
+            },
+            {
+                "displayQuestion": "Role / Position",
+                "id": "WnAn_JJe6SMbNNAZBZ4bj",
+                "type": "text",
+                "answer": "ggg"
+            },
+            {
+                "displayQuestion": "Start Date",
+                "id": "QGFmeU3ZdxZmDH3m9N7ux",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "End Date",
+                "id": "V4oLSSU1yXHxaP90afWdd",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "description",
+                "id": "D_PIsptWUfVc26IssUcak",
+                "type": "textarea",
+                "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+                "isEditorEnabled": true,
+                "aiEnabled": true
+            }
+        ],
+        "experience_3": [
+            {
+                "displayQuestion": "Company Name",
+                "id": "keVi5LyKS7OV1jgxuEPZG",
+                "type": "text",
+                "answer": "aerodyne",
+                "isFilled": false
+            },
+            {
+                "displayQuestion": "Role / Position",
+                "id": "WnAn_JJe6SMbNNAZBZ4bj",
+                "type": "text",
+                "answer": "uav"
+            },
+            {
+                "displayQuestion": "Start Date",
+                "id": "QGFmeU3ZdxZmDH3m9N7ux",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "End Date",
+                "id": "V4oLSSU1yXHxaP90afWdd",
+                "type": "date",
+                "answer": "1010-10-10"
+            },
+            {
+                "displayQuestion": "description",
+                "id": "D_PIsptWUfVc26IssUcak",
+                "type": "textarea",
+                "answer": "<p>A good summary objective is&nbsp;<mark class=\"HxTRcb\" data-processed=\"true\">a concise, neutral, and focused statement that clearly states your career goals, relevant skills, and how you can contribute to a specific role or company</mark>. It should be tailored to the specific job, avoid jargon, and highlight your value to the employer. For freshers, it can focus on learning and enthusiasm, while for experienced professionals, it can highlight career advancement goals</p>",
+                "isEditorEnabled": true,
+                "aiEnabled": true
+            }
+        ]
+    }
+}

@@ -358,6 +358,7 @@ const initialState = {
   },
 
   education,
+  
 
   certifications,
 

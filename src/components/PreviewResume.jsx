@@ -1,178 +1,79 @@
 import React from "react";
-import { BsPhoneFill } from "react-icons/bs";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { shortenUrl } from "../constant";
+import "../components/templateCss/template.css";
+import useResumeSection, { getAnsSafe } from "../utils/renderResume/renderResume";
 
-function PreviewResume({
-  userData,
-  hasSection,
-  sectionRenderMap,
-  sectionsOrder,
-}) {
-  // put these near the top of your file, inside the component file
+const PreviewResume = ({
+    userData,
+    hasSection,
+    onDragStart,
+    onDragOver,
+    onDrop,
+    onDragEnd,
+    getSectionContainerStyle
+}) => {
 
-  // ICON + FORMAT SETTINGS
-  const CONTACT_MAP = {
-    "Git Link": {
-      icon: <FaGithub size={15} />,
-      format: (v) => v,
-    },
-    "LinkedIn Link": {
-      icon: <FaLinkedin size={15} />,
-      format: (v) => v,
-    },
-    email: {
-      icon: <HiOutlineMail size={15} />,
-      format: (v) => v,
-    },
-    "Phone Number": {
-      icon: <BsPhoneFill size={15} />,
-      format: (v) => `+91 ${v}`,
-    },
-  };
+    const {
+        renderExperience,
+        renderSkills,
+        renderEducation,
+        renderProjects,
+        renderCertifications
+    } = useResumeSection({
+        userData,
+        hasSection,
+        onDragStart,
+        onDragOver,
+        onDrop,
+        onDragEnd,
+        getSectionContainerStyle
+    });
 
-  const intro = userData?.intro || [];
+    // Dynamic Header
+    const firstName = hasSection(userData.intro) ? getAnsSafe(userData.intro, "First Name") : "";
+    const lastName = hasSection(userData.intro) ? getAnsSafe(userData.intro, "Last Name") : "";
+    const email = hasSection(userData.intro) ? getAnsSafe(userData.intro, "email") : "";
+    const phone = hasSection(userData.intro) ? getAnsSafe(userData.intro, "Phone Number") : "";
+    const github = hasSection(userData.intro) ? getAnsSafe(userData.intro, "Git Link") : "";
+    const linkedin = hasSection(userData.intro) ? getAnsSafe(userData.intro, "LinkedIn Link") : "";
 
-  let userName = "" 
-  const iconsArr = []
-  intro.map((item)=>{
-    if (item.displayQuestion.toLowerCase().includes("name")) userName += item.answer+" "
-    else{
-      iconsArr.push(item)
-    }
-  })
-  const fullName = userName
-  .trim().split(" ")
-  .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-  .join(" ");;
+    // Summary from objective
+    const summary = hasSection(userData.objective) ? getAnsSafe(userData.objective, "Objective") || (userData.objective[0]?.answer || "") : "";
 
+    return (
+        <div className="wrap divToPrint">
+            {/* HEADER */}
+            <div className="name">{firstName} {lastName}</div>
+            <div className="contact">
+                {email && <a href={`mailto:${email}`}>{email}</a>} {email && " • "}
+                {phone && <a href={`tel:${phone}`}>{phone}</a>} {phone && " • "}
+                {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>} {linkedin && " • "}
+                {github && <a href={github} target="_blank" rel="noreferrer">GitHub</a>}
+            </div>
 
+            {/* SUMMARY */}
+            {summary && (
+    <section className="section">
+        <h2>Summary</h2>
+        <p dangerouslySetInnerHTML={{ __html: summary }} />
+    </section>
+)}
 
-  console.log(userData,'resume data ')
+            {/* EDUCATION */}
+            {renderEducation()}
 
-  return (
-    <div
-      id="divToPrint"
-      style={{
-        marginLeft: "auto",
-        marginRight: "auto",
-        // marginTop: "32px",
-        // marginBottom: "32px",
-        backgroundColor: "#ffffff",
-        color: "#000000",
-        padding: "40px",
-        border: "1px solid rgb(156,163,175)",
-        fontSize: "11px",
-        lineHeight: "1.55",
-        width: "794px",
-        fontFamily: "Calibri",
-        display: "flex",
-        flexDirection: "column",
-        gap: "9px",
-        textAlign: "left",
+            {/* TECHNICAL SKILLS */}
+            {renderSkills()}
 
-        // "Times New Roman, Times, serif,",
-      }}
-    >
-      {/* INTRO */}
-      <header>
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <h1 style={{ fontSize: "30px", marginBottom: "4px" }}>{fullName}</h1>
+            {/* EXPERIENCE */}
+            {renderExperience()}
+
+            {/* PROJECTS */}
+            {renderProjects()}
+
+            {/* CERTIFICATIONS */}
+            {renderCertifications()}
         </div>
-
-        {/* CONTACT ROW */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
-          {iconsArr.map((item) => {
-            const conf = CONTACT_MAP[item.displayQuestion] || {};
-
-            return (
-              <div
-                key={item.id}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "6px",
-                }}
-              >
-                {/* icon if exists */}
-                {conf.icon || null}
-
-                {/* clickable link for URLs */}
-                {item.type === "url" ? (
-                  <a
-                    href={item.answer}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: "rgb(29,78,216)",
-                      textDecoration: "underline",
-                    }}
-                  >
-                    {shortenUrl(item.answer)}
-                  </a>
-                ) : (
-                  <span>
-                    {conf.format ? conf.format(item.answer) : item.answer}
-                  </span>
-                )}
-
-                <span>|</span>
-              </div>
-            );
-          })}
-        </div>
-      </header>
-
-      {/* OBJECTIVE */}
-      {hasSection(userData.objective) && (
-        <section style={{ marginTop: "6px" }}>
-          <h2
-            style={{
-              fontSize: "18px",
-              fontWeight: "bold",
-              textTransform: "uppercase",
-            //   borderBottom: "1px solid #000",
-              paddingBottom: "4px", // space between text and line
-              marginBottom: "2px", // small gap to the paragraph
-              lineHeight: "1.2", // stable text height
-              display: "inline-block", // avoids weird border behavior
-            }}
-          >
-            Objective
-          </h2>
-          <div style={{
-            height:"1px",
-            width:"100%",
-            backgroundColor:"black",
-            marginTop:"6px"
-          }}>
-
-          </div>
-          <p
-            style={{ marginTop: "3px", fontSize: "14px", lineHeight:"19px"}}
-            dangerouslySetInnerHTML={{ __html: userData.objective[0].answer }}
-          ></p>
-        </section>
-      )}
-
-      {/* Dynamic placement of the draggable sections based on sectionsOrder */}
-      <div style={{ marginTop: "1px" }}>
-        {sectionsOrder.map((sectionId) => {
-          const renderer = sectionRenderMap[sectionId];
-          if (!renderer) return null;
-          return renderer();
-        })}
-      </div>
-    </div>
-  );
-}
+    );
+};
 
 export default PreviewResume;
